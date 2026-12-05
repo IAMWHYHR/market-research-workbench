@@ -13,8 +13,8 @@ describe("HTTP skeleton", () => {
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({
       status: "ok",
-      phase: "scaffold",
-      capabilities: { reviewGeneration: false, mcp: false },
+      phase: "data-foundation",
+      capabilities: { snapshots: false, reviewGeneration: false, mcp: false },
     });
   });
 });

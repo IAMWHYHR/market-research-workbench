@@ -1,0 +1,6 @@
+id: database
+purpose: 在已配置的真实 PostgreSQL 18 中验证迁移、快照与 HTTP；测试自动隔离并清理 schema
+steps:
+  - id: quality/postgresql
+    use: core/exec
+    with: { argv: [npm, run, test:db] }

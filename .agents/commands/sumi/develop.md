@@ -1,7 +1,7 @@
 ---
 description: 任何代码、测试、配置或文档改动都使用：先用 node ./node_modules/@fantasticit/sumi/dist/bin.js task 取任务目录，再用 node ./node_modules/@fantasticit/sumi/dist/bin.js context 查路径约束，最后运行检查
 ---
-<!-- generated-by: sumi update; content-hash: b9172d9c05bc1d16 -->
+<!-- generated-by: sumi update; content-hash: 18a8b0cf6e9645b3 -->
 # 开发流程（sumi）
 
 本项目由 sumi 管控：约束由 control 区中的插件执行，检查与 hook 给出结论和下一步。按下面的步骤工作——先查约束再写代码，不要写完被检查拦下再返工。
@@ -9,7 +9,7 @@ description: 任何代码、测试、配置或文档改动都使用：先用 nod
 ## 原则
 
 1. **分层**：项目按配置分为以下区域，业务改动不顺手修改其他区域：
-   - business：`src/**`、`scripts/**`
+   - business：`src/**`、`scripts/**`、`fixtures/**`、`migrations/**`
    - control：`control/**`、`.githooks/**`、`.github/**`
    - openspec：`openspec/**`
 2. **先约束后实现**：先运行 `node ./node_modules/@fantasticit/sumi/dist/bin.js task "<任务意图>"`，从目录选择相关 ID 并执行 `node ./node_modules/@fantasticit/sumi/dist/bin.js task --select <id,...>`；确定文件后运行 `node ./node_modules/@fantasticit/sumi/dist/bin.js context`，阅读摘要并按需用 `--full` 取得完整原文。不要凭印象或只读入口文档就开始写。
@@ -40,7 +40,8 @@ description: 任何代码、测试、配置或文档改动都使用：先用 nod
 
 ## 流程
 
-- `node ./node_modules/@fantasticit/sumi/dist/bin.js run check`：工程骨架的确定性门禁；AI 审查尚未接入
+- `node ./node_modules/@fantasticit/sumi/dist/bin.js run check`：数据底座的确定性门禁；数据库集成通过独立 database 流程；AI 审查尚未接入
+- `node ./node_modules/@fantasticit/sumi/dist/bin.js run database`：在已配置的真实 PostgreSQL 18 中验证迁移、快照与 HTTP；测试自动隔离并清理 schema
 
 ## 其他主题
 

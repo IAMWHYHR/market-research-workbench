@@ -1,5 +1,5 @@
 id: check
-purpose: 工程骨架的确定性门禁；AI 审查尚未接入
+purpose: 数据底座的确定性门禁；数据库集成通过独立 database 流程；AI 审查尚未接入
 steps:
   - id: quality/format-lint
     use: core/exec

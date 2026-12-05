@@ -8,6 +8,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:18
@@ -22,13 +23,28 @@ jobs:
     env:
       DATABASE_URL: postgresql://workbench:ci-only-password@127.0.0.1:5432/workbench_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Record tested revision
+        run: |
+          mkdir -p .sumi
+          git show --no-patch --format='%H%n%T' HEAD > .sumi/tested-revision.txt
       # npm audit currently crashes on Sumi's bundled, unpublished @sumi packages.
       # This is an install workaround, not a vulnerability-audit pass.
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run check
-      - run: npm run db:check
+      - run: npm exec --offline -- sumi run database --all
+      - name: Preserve Sumi receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sumi-receipts-${{ github.sha }}
+          path: |
+            .sumi/runs/
+            .sumi/tested-revision.txt
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
