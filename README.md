@@ -70,7 +70,11 @@ npm run check
 
 安装临时使用 `--no-audit`：已复现 npm 10.9.8 与 12.2.3 的内置审计在解析 Sumi 捆绑的 `@sumi/*` 依赖时抛出 `Cannot read properties of null (reading 'trim')`。锁文件与安装完整性校验保留，格式、类型、测试与构建没有跳过。**依赖漏洞审计尚未完成**，发布前需解决审计工具兼容并形成独立证据；不能将这个参数理解为依赖安全认证。
 
-GitHub Actions 在 PR 和 main 推送时独立安装锁文件依赖、运行常规检查和 Sumi `database` 流程，并连接临时 PostgreSQL 18。工作流存在不代表已在 GitHub 运行；分支保护及 AI 代码审查尚未配置。Spec 是行为基线，目前尚未接入 OpenSpec CLI 校验。
+GitHub Actions 在 PR 和 main 推送时独立安装锁文件依赖、运行常规检查和 Sumi `database` 流程，并连接临时 PostgreSQL 18。骨架的真实 Linux CI 已通过，首个[功能 PR #1](https://github.com/IAMWHYHR/market-research-workbench/pull/1) 已建立；最新功能状态以该 PR 当前提交的检查为准。
+
+`main` 已配置 PR 与 GitHub Actions `check` 必需检查、最新基线、管理员受约束、禁止强推/删除、线性历史和对话解决规则。已用明确的 CI 失败探针观察到非草稿 PR 被标为 BLOCKED，随后撤销探针并重跑；完整证据见[GitHub 交付记录](docs/verification/0004-github-delivery.md)。配置副本 `.github/main-protection.json` 不会自动应用或防止管理员修改实际规则。当前单人模式不要求第二位审查者批准，也未接入独立 AI 审查或 OpenSpec CLI 校验。
+
+CI 将实际测试 commit/tree 与 Sumi 回执作为 artifact 保留 14 天；PR 默认验证合并预览提交，不能混同于仅测试分支 head。后续 PR 按 `.github/pull_request_template.md` 关联 Spec、差异、验证与审查限制。
 
 ## 规格与学习路线
 
@@ -81,5 +85,7 @@ GitHub Actions 在 PR 和 main 推送时独立安装锁文件依赖、运行常�
 - [本切片任务](openspec/changes/create-daily-review/tasks.md)
 - [骨架验证记录与未完成项](docs/verification/0001-scaffold.md)
 - [数据底座、数据库与浏览器验证记录](docs/verification/0002-data-foundation.md)
+- [数据底座代码自审与迁移修复](docs/verification/0003-code-review.md)
+- [首次 GitHub 交付与门禁实验](docs/verification/0004-github-delivery.md)
 
 工程检查证明代码满足已接入的规则；软件测试验证确定性行为；真实模型评测验证分析结果与语义质量。这三者分别记录证据，逐步接入。
