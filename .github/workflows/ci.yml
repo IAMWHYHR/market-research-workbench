@@ -37,6 +37,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run check
       - run: npm exec --offline -- sumi run database --all
+      - name: Gate probe (intentional failure; remove before merge)
+        run: exit 1
       - name: Preserve Sumi receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
