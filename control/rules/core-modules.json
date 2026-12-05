@@ -1,0 +1,9 @@
+{
+  "$comment": "核心模块清单：TDD 范围的唯一来源（control/rules/testing.md）。由项目填写 groups，键为分组名（如“权限与越权”“计费与对账”“状态机”“并发与幂等”），值为 glob 列表；只收直接影响数据正确性、权限与资金边界的逻辑，界面、接线、配置、DTO 不进清单。新增或移动核心目录时同步本文件；groups 为空时 sumi update 会提示填写。",
+  "groups": {
+    "数据与依据": ["src/domain/**"],
+    "任务终态与幂等": ["src/application/**"],
+    "持久化正确性": ["src/storage/**"],
+    "工具隔离与执行控制": ["src/mcp/**", "src/agent/**"]
+  }
+}

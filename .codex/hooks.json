@@ -1,0 +1,49 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/control/bin/sumi-hook.cjs\" hook session-start codex node_modules/@fantasticit/sumi/dist/bin.js",
+            "commandWindows": "for /f \"delims=\" %r in ('git rev-parse --show-toplevel') do @node \"%r/control/bin/sumi-hook.cjs\" hook session-start codex node_modules/@fantasticit/sumi/dist/bin.js"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/control/bin/sumi-hook.cjs\" hook subagent-start codex node_modules/@fantasticit/sumi/dist/bin.js",
+            "commandWindows": "for /f \"delims=\" %r in ('git rev-parse --show-toplevel') do @node \"%r/control/bin/sumi-hook.cjs\" hook subagent-start codex node_modules/@fantasticit/sumi/dist/bin.js"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/control/bin/sumi-hook.cjs\" hook post-compact codex node_modules/@fantasticit/sumi/dist/bin.js",
+            "commandWindows": "for /f \"delims=\" %r in ('git rev-parse --show-toplevel') do @node \"%r/control/bin/sumi-hook.cjs\" hook post-compact codex node_modules/@fantasticit/sumi/dist/bin.js"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "(?:^(Bash|apply_patch|Edit|Write)$)|^Read$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/control/bin/sumi-hook.cjs\" hook after-tool codex node_modules/@fantasticit/sumi/dist/bin.js",
+            "commandWindows": "for /f \"delims=\" %r in ('git rev-parse --show-toplevel') do @node \"%r/control/bin/sumi-hook.cjs\" hook after-tool codex node_modules/@fantasticit/sumi/dist/bin.js"
+          }
+        ]
+      }
+    ]
+  }
+}

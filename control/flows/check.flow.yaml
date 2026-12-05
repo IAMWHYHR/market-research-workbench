@@ -1,0 +1,15 @@
+id: check
+purpose: 工程骨架的确定性门禁；AI 审查尚未接入
+steps:
+  - id: quality/format-lint
+    use: core/exec
+    with: { argv: [npm, run, lint] }
+  - id: quality/types
+    use: core/exec
+    with: { argv: [npm, run, typecheck] }
+  - id: quality/tests
+    use: core/exec
+    with: { argv: [npm, test] }
+  - id: quality/build
+    use: core/exec
+    with: { argv: [npm, run, build] }

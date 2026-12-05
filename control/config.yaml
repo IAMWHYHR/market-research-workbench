@@ -1,0 +1,12 @@
+sumi: '0.14.22'
+tiers: [delta, runtime, full]
+zones:
+  business: ['src/**', 'scripts/**']
+  control: ['control/**', '.githooks/**', '.github/**']
+  openspec: ['openspec/**']
+neutral: ['docs/**', '*.json', '*.ts', '*.yaml', '*.html', '.*', 'README.md']
+exclude: ['control/bin/**']
+packages: ['@sumi/plugins-core']
+agents: [codex]
+sumiBuild: sha256:86d609f8658c9456aab6fa57f871029d1b9de9d441c10dc8eb73d1f81d2b0a84
+sumiPackage: '@fantasticit/sumi'
