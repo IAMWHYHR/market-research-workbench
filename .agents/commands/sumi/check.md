@@ -1,11 +1,11 @@
 ---
 description: 运行检查流程并按简报处理到通过
 ---
-<!-- generated-by: sumi update; content-hash: d8b52178a76bafae -->
+<!-- generated-by: sumi update; content-hash: b5c45a39d3f643c4 -->
 # 检查
 
 1. 运行 `node ./node_modules/@fantasticit/sumi/dist/bin.js run check`（改动较大或需要完整检查时加 `--tier <档位>`，档位从低到高为 delta、runtime、full）。其他流程：
-   - 无
+   - `node ./node_modules/@fantasticit/sumi/dist/bin.js run database`：在已配置的真实 PostgreSQL 18 中验证迁移、快照与 HTTP；测试自动隔离并清理 schema
 2. 读简报，按 next 处理。
 
 退出码只表示状态，下一步一律以简报中的 next 为准：

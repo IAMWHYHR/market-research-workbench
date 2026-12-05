@@ -1,0 +1,40 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "sample-2026-12-03",
+    "version": 1,
+    "date": "2026-12-03",
+    "market": "A 股样例",
+    "scope": "500 个虚构观察对象",
+    "observedCount": 500,
+    "simulated": true,
+    "source": { "kind": "synthetic", "label": "仓库固定模拟样本" },
+    "dataAt": "2026-12-03T15:00:00+08:00",
+    "units": { "counts": "家", "amount": "亿元", "sectorChange": "基点" },
+    "metrics": { "advancing": 300, "declining": 180, "unchanged": 20, "amountYi": 1000 },
+    "sectors": [
+      { "id": "sector-a", "name": "板块 A", "changeBps": 100 },
+      { "id": "sector-b", "name": "板块 B", "changeBps": -50 },
+      { "id": "sector-c", "name": "板块 C", "changeBps": 30 }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sample-2026-12-04",
+    "version": 1,
+    "date": "2026-12-04",
+    "market": "A 股样例",
+    "scope": "500 个虚构观察对象",
+    "observedCount": 500,
+    "simulated": true,
+    "source": { "kind": "synthetic", "label": "仓库固定模拟样本" },
+    "dataAt": "2026-12-04T15:00:00+08:00",
+    "units": { "counts": "家", "amount": "亿元", "sectorChange": "基点" },
+    "metrics": { "advancing": 360, "declining": 120, "unchanged": 20, "amountYi": 1200 },
+    "sectors": [
+      { "id": "sector-a", "name": "板块 A", "changeBps": 200 },
+      { "id": "sector-b", "name": "板块 B", "changeBps": 20 },
+      { "id": "sector-c", "name": "板块 C", "changeBps": -10 }
+    ]
+  }
+]

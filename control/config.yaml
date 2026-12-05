@@ -1,7 +1,7 @@
 sumi: '0.14.22'
 tiers: [delta, runtime, full]
 zones:
-  business: ['src/**', 'scripts/**']
+  business: ['src/**', 'scripts/**', 'fixtures/**', 'migrations/**']
   control: ['control/**', '.githooks/**', '.github/**']
   openspec: ['openspec/**']
 neutral: ['docs/**', '*.json', '*.ts', '*.yaml', '*.html', '.*', 'README.md']

@@ -26,7 +26,7 @@ h2 {
 }
 .workspace {
   display: grid;
-  grid-template-columns: 1fr 2fr 1.2fr;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr) minmax(200px, 1fr);
   gap: 16px;
 }
 section {
@@ -35,6 +35,78 @@ section {
   border-radius: 12px;
   padding: 24px;
   min-height: 240px;
+}
+select,
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  background: #23354d;
+  color: #edf3fb;
+  border: 1px solid #59799d;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid #59799d;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.metrics > div {
+  padding: 12px;
+  background: #23354d;
+  border-radius: 8px;
+}
+dd {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 10px 6px;
+  text-align: left;
+  border-bottom: 1px solid #32445c;
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+}
+details {
+  margin: 16px 0;
+  padding-top: 12px;
+  border-top: 1px solid #32445c;
+}
+summary {
+  cursor: pointer;
+}
+.evidence {
+  border-bottom: 1px solid #32445c;
+  padding: 8px 0;
+}
+code,
+details p {
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  border: 1px solid #e2ac65;
+  padding: 12px;
+  border-radius: 8px;
 }
 @media (max-width: 850px) {
   .workspace {

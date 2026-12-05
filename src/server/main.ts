@@ -1,7 +1,12 @@
+import { createDatabase } from "../storage/database.js";
 import { buildApp } from "./app.js";
 import { readPort } from "./config.js";
 
-const app = buildApp({ serveWeb: process.env.NODE_ENV === "production" });
+const pool = createDatabase(process.env.DATABASE_URL);
+const app = buildApp({ serveWeb: process.env.NODE_ENV === "production", pool });
+app.addHook("onClose", async () => {
+  await pool.end();
+});
 try {
   await app.listen({ host: "127.0.0.1", port: readPort(process.env.PORT) });
   console.info(`Workbench listening at ${app.listeningOrigin}`);
